@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelReplay – 16×16 Pixel Art Studio</title>
+<meta name="description" content="16×16 pixel art studio with branching undo/redo and time-lapse replay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ffd23f'/%3E%3Crect x='3' y='3' width='4' height='4' fill='%23000'/%3E%3Crect x='9' y='9' width='4' height='4' fill='%23ff4fa3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>PixelReplay</h1>
+  <p>Paint 16×16 art. Undo it. Watch it redraw itself.</p>
+</header>
+
+<main class="studio">
+  <section class="panel tools" aria-label="Tools">
+    <h2>Tools</h2>
+    <div class="row" role="group" aria-label="Drawing tool">
+      <button type="button" class="btn tool is-active" data-tool="brush" aria-pressed="true">Brush</button>
+      <button type="button" class="btn tool" data-tool="eraser" aria-pressed="false">Eraser</button>
+      <button type="button" class="btn tool" data-tool="bucket" aria-pressed="false">Bucket</button>
+    </div>
+
+    <h2>Colors</h2>
+    <div id="palette" class="palette" role="group" aria-label="Color palette"></div>
+    <label class="picker">Custom color
+      <input type="color" id="custom-color" value="#ff4fa3">
+    </label>
+
+    <h2>History</h2>
+    <div class="row">
+      <button type="button" class="btn" id="undo-btn">Undo</button>
+      <button type="button" class="btn" id="redo-btn">Redo</button>
+    </div>
+    <p class="hint">Ctrl+Z undo, Ctrl+Y redo</p>
+  </section>
+
+  <section class="board-wrap" aria-label="Canvas">
+    <div id="grid" class="grid" data-size="16" role="application" aria-label="16 by 16 pixel grid"></div>
+    <p id="status" class="status" role="status" aria-live="polite">Ready. Pick a color and paint.</p>
+  </section>
+
+  <section class="panel actions" aria-label="Replay and board">
+    <h2>Time-lapse</h2>
+    <div class="row">
+      <button type="button" class="btn go" id="replay-btn">Replay</button>
+    </div>
+    <div class="row" role="group" aria-label="Replay speed">
+      <button type="button" class="btn speed is-active" data-speed="1" aria-pressed="true">1x</button>
+      <button type="button" class="btn speed" data-speed="2" aria-pressed="false">2x</button>
+      <button type="button" class="btn speed" data-speed="4" aria-pressed="false">4x</button>
+    </div>
+
+    <h2>Board</h2>
+    <div class="row">
+      <button type="button" class="btn danger" id="clear-btn">Clear Board</button>
+      <button type="button" class="btn" id="export-btn">Export PNG</button>
+    </div>
+    <p id="count" class="hint">0 strokes saved</p>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
