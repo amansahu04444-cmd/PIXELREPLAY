@@ -2,7 +2,6 @@
 
 Vanilla HTML/CSS/JS pixel art editor with drag painting, undo/redo, bucket fill, PNG export and a time-lapse replay. Neo-brutalism UI.
 
-**Live site:** `https://<your-username>.github.io/<repo-name>/`
 
 ## Screenshots
 Add a screenshot or screen recording here (`![PixelReplay](screenshot.png)`).
